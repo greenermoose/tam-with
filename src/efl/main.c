@@ -46,21 +46,23 @@ static void set_status(AppState *st, const char *msg) {
     elm_object_text_set(st->status_lbl, msg);
 }
 
+static void render_canvas(AppState *st);
+
 static void show_page(AppState *st, int idx) {
+    if (!st || idx < 0 || idx >= 5) return;
     for (int i = 0; i < 5; i++) {
         if (i == idx) evas_object_show(st->pages[i]);
         else evas_object_hide(st->pages[i]);
     }
+    if (idx == 3) {
+        render_canvas(st);
+    }
 }
 
 static void on_tab_selected(void *data, Evas_Object *obj, void *event_info) {
-    (void)obj;
     (void)event_info;
-    int idx = (int)(intptr_t)evas_object_data_get(obj, "sel-idx");
-    (void)idx;
-    AppState *st = (AppState *)data;
-    Elm_Object_Item *it = (Elm_Object_Item *)event_info;
-    int page = (int)(intptr_t)elm_object_item_data_get(it);
+    AppState *st = (AppState *)evas_object_data_get(obj, "app-state");
+    int page = (int)(intptr_t)data;
     show_page(st, page);
 }
 
@@ -579,6 +581,7 @@ EAPI_MAIN int elm_main(int argc, char **argv) {
 
     // Tab bar (Elm_Toolbar)
     Evas_Object *tb = elm_toolbar_add(win);
+    evas_object_data_set(tb, "app-state", st);
     elm_toolbar_shrink_mode_set(tb, ELM_TOOLBAR_SHRINK_SCROLL);
     elm_toolbar_select_mode_set(tb, ELM_OBJECT_SELECT_MODE_ALWAYS);
     evas_object_size_hint_weight_set(tb, EVAS_HINT_EXPAND, 0.0);
@@ -589,8 +592,7 @@ EAPI_MAIN int elm_main(int argc, char **argv) {
     };
     Elm_Object_Item *first_tab = NULL;
     for (int i = 0; i < 5; i++) {
-        Elm_Object_Item *it = elm_toolbar_item_append(tb, NULL, tab_names[i], on_tab_selected, st);
-        elm_object_item_data_set(it, (void *)(intptr_t)i);
+        Elm_Object_Item *it = elm_toolbar_item_append(tb, NULL, tab_names[i], on_tab_selected, (void *)(intptr_t)i);
         if (i == 0) first_tab = it;
     }
     elm_box_pack_end(root, tb);
