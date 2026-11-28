@@ -1,4 +1,4 @@
-WHATNOW — tam-with 0.1.0
+WHATNOW — tam-with 0.1.1
 
 Done:
 - Initialized tam-with on branch dev following tam-idol 1.5.0.
@@ -8,6 +8,8 @@ Done:
   Dialogs & File Pickers).
 - Built the tam-with interactive terminal launcher (src/launcher/tam-with.c)
   with rotate mode as default for tam-pane tiling and --all for side-by-side.
+- 0.1.1: Fixed EFL tab-switching SIGSEGV (elm_object_item_data_set overwrite)
+  and ensured Tab 4 canvas renders immediately on reveal.
 - Verified zero-warning build, smoke tests (make test), tam-idol check,
   and installed all four binaries to ~/.local/bin.
 
