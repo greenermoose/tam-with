@@ -1,0 +1,81 @@
+TAM-WITH - DESKTOP TOOLKIT COMPARISON (QT 6, GTK 4, EFL)
+
+tam-with builds the same desktop showcase application natively in three
+Linux GUI toolkits — Qt 6 (Widgets), GTK 4, and EFL (Elementary) — along
+with an interactive launcher designed to be run from tam-last on Wayland
+(tam-pane).
+
+Follows the tam-idol 1.5.0 standard.
+
+
+WHAT IT SHOWS
+
+  Each toolkit app presents five matched tabs plus a top toolkit banner
+  and a live bottom status bar:
+
+  1. Buttons & Inputs   push/primary/destructive/disabled/icon/toggle
+                        buttons, checkboxes, radio group, switch, text
+                        and password entries, spinbox, slider linked to a
+                        progress bar, dropdown
+  2. Text & Typography  display/heading/body/caption/monospace scale,
+                        styled rich text, editable multi-line text area
+                        with live word/character counter, read-only code
+                        viewer
+  3. Lists & Data       selectable list with icons, multi-column data
+                        view, determinate and pulsing progress bar, busy
+                        spinner
+  4. Graphics           custom 2D vector canvas (shapes, rounded rects,
+                        curves, gradients, alpha blending, canvas text,
+                        animation toggle + angle slider) and themed icons
+  5. Dialogs & Pickers  open file, save file, select folder, alert/confirm
+                        dialog, color picker with live swatch, font picker
+
+
+RUNNING FROM TAM-LAST
+
+  Build and install to ~/.local/bin:
+
+    make
+    make install
+
+  Then run from tam-last:
+
+    tam-with            interactive rotate mode (default: one window at a
+                        time so tam-pane tiling does not squeeze all three)
+    tam-with --all      launch all three windows side-by-side at once
+    tam-with qt         launch only the Qt 6 showcase
+    tam-with gtk        launch only the GTK 4 showcase
+    tam-with efl        launch only the EFL showcase
+
+  In interactive rotate mode:
+    n / Space / Enter   next toolkit (Qt 6 -> GTK 4 -> EFL)
+    p                   previous toolkit
+    1 / 2 / 3           jump directly to Qt 6 / GTK 4 / EFL
+    a                   launch all three windows side-by-side
+    q / Ctrl-C          quit and cleanly close all spawned windows
+
+
+BUILDING
+
+  Needs: gcc, g++, make, pkg-config, Qt6Widgets, gtk4, elementary, cairo.
+  No extra build systems or language bindings are required.
+
+    make                build all four binaries in build/
+    make test           run automated CLI and startup smoke tests
+    make install        install to $(HOME)/.local/bin
+    make clean          remove build/
+
+
+WHERE THINGS ARE
+
+  src/launcher/         tam-with interactive launcher for tam-last
+  src/qt/               Qt 6 Widgets showcase (C++17)
+  src/gtk/              GTK 4 showcase (C17 + Cairo)
+  src/efl/              EFL Elementary showcase (C17 + Cairo)
+  tests/                automated CLI and startup smoke tests
+  arch/                 architecture notes
+  bugs/                 bug records
+  ideas/                ideas and notes
+  plans/                phase plans
+  reviews/              review records
+  work/                 session handover (WHATNOW, W1, ...)

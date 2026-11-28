@@ -1,0 +1,16 @@
+WHATNOW — tam-with 0.1.0
+
+Done:
+- Initialized tam-with on branch dev following tam-idol 1.5.0.
+- Built native showcase apps in Qt 6 Widgets (src/qt/main.cpp), GTK 4
+  (src/gtk/main.c), and EFL Elementary (src/efl/main.c) with 5 matched
+  tabs (Buttons & Inputs, Text & Typography, Lists & Data, Graphics,
+  Dialogs & File Pickers).
+- Built the tam-with interactive terminal launcher (src/launcher/tam-with.c)
+  with rotate mode as default for tam-pane tiling and --all for side-by-side.
+- Verified zero-warning build, smoke tests (make test), tam-idol check,
+  and installed all four binaries to ~/.local/bin.
+
+Next:
+- Try `tam-with` in tam-last to visually compare Qt 6, GTK 4, and EFL.
+- Optionally add a remote and push dev if you want to publish the repo.
