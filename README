@@ -5,7 +5,7 @@ Linux GUI toolkits — Qt 6 (Widgets), GTK 4, and EFL (Elementary) — along
 with an interactive launcher designed to be run from tam-last on Wayland
 (tam-pane).
 
-Follows the tam-idol 1.5.0 standard.
+Follows the tam-idol 1.5.1 standard.
 
 
 WHAT IT SHOWS
@@ -73,6 +73,7 @@ WHERE THINGS ARE
   src/gtk/              GTK 4 showcase (C17 + Cairo)
   src/efl/              EFL Elementary showcase (C17 + Cairo)
   tests/                automated CLI and startup smoke tests
+  playpen/              interactive demos and sample configs for playing with tam-with
   arch/                 architecture notes
   bugs/                 bug records
   ideas/                ideas and notes
